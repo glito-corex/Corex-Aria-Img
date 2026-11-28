@@ -1,23 +1,123 @@
 # Corex-Aria-img
 
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
-![Electron](https://img.shields.io/badge/Electron-191970?style=for-the-badge&logo=Electron&logoColor=white)
-![Platform](https://img.shields.io/badge/platform-Desktop-lightgrey?style=flat-square)
+**Corex-Aria-img** is a lightweight desktop application that provides access to the Perchance AI image generator through a standalone Windows application.
 
-How to use Corex-Aria-img Desktop
+Originally developed with Electron, the application has been migrated to **Tauri 2 and Rust** to reduce application overhead and improve efficiency.
 
-virus total analyse
-https://www.virustotal.com/gui/file/27ef93dbdf6d65fa50b2e1d0a180d8eb408a948c3668e81aac8abc046e3ca6d6?nocache=1
+## Features
 
-## Prerequisites
-Before you start, you need to install Node.js.
+- Lightweight architecture built with Tauri 2 and Rust.
+- Direct access to [Perchance Corex-Aria-img](https://perchance.org/corex-aria-img).
+- Automatic removal of unnecessary Perchance interface elements.
+- External links open in the system's default browser.
+- Single-instance application support.
+- Resizable application window.
+- Keyboard shortcuts:
+  - `F5` – Reload the application.
+  - `Ctrl + R` – Reload the application.
 
-Link -> https://nodejs.org/
+## Technologies
 
-## Installation, Usage & Build
+| Technology | Purpose |
+|---|---|
+| Rust | Native application backend |
+| Tauri 2 | Desktop application framework |
+| JavaScript | Perchance interface customization |
+| HTML | Local frontend |
+| NSIS | Windows installer generation |
+
+## Project Structure
+
+```text
+Corex-Aria-img/
+│
+├── ressources/
+│   └── corex_aria.ico
+│
+├── src-tauri/
+│   ├── src/
+│   │   ├── main.rs
+│   │   └── lib.rs
+│   │
+│   ├── Cargo.toml
+│   ├── Cargo.lock
+│   ├── build.rs
+│   └── tauri.conf.json
+│
+├── web/
+│   └── index.html
+│
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+## Requirements
+
+To build the application from source, you need:
+
+- [Rust](https://www.rust-lang.org/)
+- [Node.js](https://nodejs.org/)
+- [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
+- [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
+
+## Development
+
+Clone the repository:
 
 ```bash
-npm install electron
-npm start
-npm install --save-dev electron-builder
+git clone https://github.com/glito-corex/Corex-Aria-img.git
+cd Corex-Aria-img
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development application:
+
+```bash
+npm run dev
+```
+
+## Build
+
+To generate the Windows installer:
+
+```bash
 npm run build
+```
+
+The generated installer will be located in:
+
+```text
+src-tauri/target/release/bundle/nsis/
+```
+
+## Electron to Tauri Migration
+
+Corex-Aria-img originally used Electron.
+
+The application has been migrated to Tauri 2, replacing the Electron backend with Rust.
+
+The migration aims to:
+
+- Reduce application size.
+- Reduce unnecessary overhead.
+- Use a native Rust backend.
+- Preserve the existing Perchance integration.
+- Maintain the original application functionality.
+
+## Online Service
+
+Corex-Aria-img uses the following external service:
+
+[Perchance – Corex-Aria-img](https://perchance.org/corex-aria-img)
+
+An internet connection is required to use the application.
+
+## License
+
+See the repository for license information.
